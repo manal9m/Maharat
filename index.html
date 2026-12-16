@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الأساليب والأصناف اللغوية للصف الثالث</title>
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل خط Cairo للغة العربية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- تحميل أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #faf5ff 50%, #fffbeb 100%);
+            overflow-x: hidden;
+        }
+        .card-bounce {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card-bounce:hover {
+            transform: translateY(-3px);
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.92); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .pop-in {
+            animation: popIn 0.3s ease-out;
+        }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+    <!-- حاوية الرسائل التنبيهية -->
+    <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-2xl text-xs sm:text-sm font-extrabold"></div>
+
+    <!-- الشريط العلوي -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-indigo-100 px-4 py-3 shadow-sm">
+        <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <div onclick="goHome()" class="flex items-center gap-3 cursor-pointer">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 text-white flex items-center justify-center text-xl shadow-md">
+                    <i class="fas fa-puzzle-piece"></i>
+                </div>
+                <div>
+                    <h1 class="font-black text-base sm:text-lg text-indigo-950 leading-tight">الْأَسَالِيبُ وَالْأَصْنَافُ اللُّغَوِيَّةُ لِلصَّفِّ الثَّالِثِ</h1>
+                    <p class="text-[11px] text-slate-500 font-bold">الصف الثالث • الابتدائية الثامنة عشرة • مقرر لغتي</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <div class="bg-amber-50 border border-amber-200 px-3.5 py-1.5 rounded-xl flex items-center gap-1.5">
+                    <i class="fas fa-star text-amber-500 text-sm"></i>
+                    <span id="points-badge" class="font-black text-xs sm:text-sm text-amber-800">0 نقطة</span>
+                </div>
+                <button onclick="openShareModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-3.5 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-1.5 shadow transition">
+                    <i class="fab fa-whatsapp text-base"></i>
+                    <span>إنجازي للمعلمة</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main id="app-main" class="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
+        <!-- يتم حقن الشاشات هنا -->
+    </main>
+
+    <!-- نافذة إرسال شهادة الإنجاز للمعلمة -->
+    <div id="share-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b pb-3">
+                <h3 class="font-black text-base text-indigo-950"><i class="fas fa-trophy text-amber-500 ml-1"></i> شهادة إنجاز: الأساليب والأصناف اللغوية</h3>
+                <button onclick="closeShareModal()" class="text-slate-400 hover:text-slate-700"><i class="fas fa-times"></i></button>
+            </div>
+            <div>
+                <label class="block text-xs font-extrabold text-slate-600 mb-1">اكتبي اسمكِ الثلاثي يا مبدعة:</label>
+                <input type="text" id="student-name" placeholder="مثال: لمى عبد الله الحربي" class="w-full p-3 rounded-xl border-2 border-slate-200 focus:border-indigo-600 outline-none text-sm font-bold">
+            </div>
+            <div id="share-summary" class="bg-indigo-50/70 p-4 rounded-2xl border border-indigo-100 text-xs space-y-1.5 font-bold text-slate-700"></div>
+            <button onclick="sendWhatsAppReport()" class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm flex items-center justify-center gap-2 shadow-lg">
+                <i class="fab fa-whatsapp text-lg"></i>
+                <span>إرسال الإنجاز للمعلمة عبر الواتساب</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // قاعدة بيانات مهارات وتدريبات (أستخدم وأحوّل) للصف الثالث
+        // ==========================================
+        const SKILLS_DATA = [
+            // القسم الأول: رابعاً أَسْتَخْدِمُ (6 تحديات)
+            {
+                id: "use-illa",
+                category: "أَسْتَخْدِمُ",
+                badge: "التراكيب اللغوية • ص ٣٠ وص ١٥٨",
+                title: "أسلوب الاستثناء بـ (إِلَّا)",
+                icon: "🎯",
+                color: "from-sky-500 to-blue-600",
+                lightBg: "bg-sky-50 border-sky-200",
+                ruleTitle: "القاعدة الذهبية:",
+                ruleText: "نستخدم أداة الاستثناء (إِلَّا) لإخراج ما بعدها من حكم ما قبلها، ويكون الاسم بعد (إِلَّا) منصوباً بالفتحة. مثال: جَهَّزَ أَفْرَادُ الْأُسْرَةِ حَقَائِبَهُمُ الْكَبِيرَةَ إِلَّا عَادِلًا.",
+                questions: [
+                    {
+                        prompt: "جَلَسَ الْمُسَافِرُونَ عَلَى الْمَقَاعِدِ ....... امْرَأَةً.",
+                        options: ["إِلَّا", "يَمِينَ", "صَبَاحًا", "مَا أَجْمَلَ"],
+                        answer: 0,
+                        fullSentence: "جَلَسَ الْمُسَافِرُونَ عَلَى الْمَقَاعِدِ إِلَّا امْرَأَةً.",
+                        explanation: "نستخدم (إِلَّا) لاستثناء المرأة من بقية المسافرين الذين جلسوا."
+                    },
+                    {
+                        prompt: "صَعِدَ الْمُسَافِرُونَ إِلَى الطَّائِرَةِ بِهُدُوءٍ ....... طِفْلًا.",
+                        options: ["شِمَالَ", "إِلَّا", "مَسَاءً", "أَطْوَلُ"],
+                        answer: 1,
+                        fullSentence: "صَعِدَ الْمُسَافِرُونَ إِلَى الطَّائِرَةِ بِهُدُوءٍ إِلَّا طِفْلًا.",
+                        explanation: "أداة الاستثناء المناسبة للجملة هي (إِلَّا)."
+                    },
+                    {
+                        prompt: "اجْتَمَعَتِ الْأُسْرَةُ لِمُشَاهَدَةِ الْبَثِّ الْمُبَاشِرِ ....... دَانِيَةَ.",
+                        options: ["إِلَّا", "أَكْثَرُ", "مَا أَكْثَرَ", "غَيْرَ"],
+                        answer: 0,
+                        fullSentence: "اجْتَمَعَتِ الْأُسْرَةُ إِلَّا دَانِيَةَ.",
+                        explanation: "كما ورد في درس الأقمار الصناعية ص ١٥٨: اجْتَمَعَتِ الْأُسْرَةُ إِلَّا دَانِيَةَ."
+                    }
+                ]
+            },
+            {
+                id: "use-ghayr",
+                category: "أَسْتَخْدِمُ",
+                badge: "التراكيب اللغوية • ص ٤١",
+                title: "أسلوب الاستثناء بـ (غَيْرَ)",
+                icon: "🎨",
+                color: "from-indigo-500 to-purple-600",
+                lightBg: "bg-indigo-50 border-indigo-200",
+                ruleTitle: "القاعدة الذهبية:",
+                ruleText: "نستخدم (غَيْرَ) للاستثناء، ويكون الاسم الواقع بعد (غَيْرَ) مجروراً بالكسرة دائماً. مثال: لَوَّنَ الرَّسَّامُ الْغَزَالَ غَيْرَ الرَّأْسِ.",
+                questions: [
+                    {
+                        prompt: "رَسَمَ الرَّسَّامُ السَّيَّارَةَ ....... الْإِطَارَاتِ.",
+                        options: ["غَيْرَ", "إِلَّا", "صَبَاحًا", "يَمِينَ"],
+                        answer: 0,
+                        fullSentence: "رَسَمَ الرَّسَّامُ السَّيَّارَةَ غَيْرَ الْإِطَارَاتِ.",
+                        explanation: "نلاحظ أن (الْإِطَارَاتِ) مجرورة بالكسرة، لذا نستخدم أداة الاستثناء (غَيْرَ)."
+                    },
+                    {
+                        prompt: "حَضَرَ التَّلَامِيذُ ....... تِلْمِيذٍ.",
+                        options: ["إِلَّا", "غَيْرَ", "مَسَاءً", "أَجْمَلُ"],
+                        answer: 1,
+                        fullSentence: "حَضَرَ التَّلَامِيذُ غَيْرَ تِلْمِيذٍ.",
+                        explanation: "كلمة (تِلْمِيذٍ) مجرورة بتنوين الكسر، فتناسبها (غَيْرَ)."
+                    },
+                    {
+                        prompt: "أَكْمِلْ بِالضَّبْطِ الصَّحِيحِ: قَرَأْتُ الْقِصَصَ غَيْرَ .......",
+                        options: ["قِصَّةً", "قِصَّةٌ", "قِصَّةٍ", "قِصَّتَانِ"],
+                        answer: 2,
+                        fullSentence: "قَرَأْتُ الْقِصَصَ غَيْرَ قِصَّةٍ.",
+                        explanation: "الاسم بعد (غَيْرَ) يكون مجروراً: (قِصَّةٍ)."
+                    }
+                ]
+            },
+            {
+                id: "use-tafdil",
+                category: "أَسْتَخْدِمُ",
+                badge: "الأساليب اللغوية • ص ٥١، ٧٩، ١٤٧",
+                title: "اسم التفضيل (أَفْعَلُ)",
+                icon: "🏆",
+                color: "from-amber-500 to-orange-600",
+                lightBg: "bg-amber-50 border-amber-200",
+                ruleTitle: "القاعدة الذهبية:",
+                ruleText: "نستخدم اسم التفضيل على وزن (أَفْعَلُ) للمقارنة بين شيئين اشتركا في صفة وزاد أحدهما على الآخر، مثل: (طَوِيلَةٌ ➔ أَطْوَلُ)، (وَاسِعٌ ➔ أَوْسَعُ)، (سَرِيعَةٌ ➔ أَسْرَعُ).",
+                questions: [
+                    {
+                        prompt: "هَذَا طَرِيقٌ وَاسِعٌ، وَهَذَا طَرِيقٌ .......",
+                        options: ["أَوْسَعُ", "أَضْيَقُ", "وَسِيعَةٌ", "تَوَسَّعَ"],
+                        answer: 0,
+                        fullSentence: "هَذَا طَرِيقٌ وَاسِعٌ، وَهَذَا طَرِيقٌ أَوْسَعُ.",
+                        explanation: "اسم التفضيل من الصفة (وَاسِعٌ) هو (أَوْسَعُ) ص ٥١."
+                    },
+                    {
+                        prompt: "هَذِهِ سَيَّارَةٌ سَرِيعَةٌ، وَهَذِهِ سَيَّارَةٌ .......",
+                        options: ["مُسْرِعَةٌ", "أَسْرَعُ", "سُرْعَةٌ", "تُسْرِعُ"],
+                        answer: 1,
+                        fullSentence: "هَذِهِ سَيَّارَةٌ سَرِيعَةٌ، وَهَذِهِ سَيَّارَةٌ أَسْرَعُ.",
+                        explanation: "اسم التفضيل من (سَرِيعَةٌ) هو (أَسْرَعُ) ص ٥١."
+                    },
+                    {
+                        prompt: "غَابَةُ رَغَدَانَ مِنْ ....... الْغَابَاتِ فِي مِنْطَقَةِ الْبَاحَةِ.",
+                        options: ["أَجْمَلِ", "أَقْدَمِ", "أَصْغَرِ", "أَبْعَدِ"],
+                        answer: 0,
+                        fullSentence: "غَابَةُ رَغَدَانَ مِنْ أَجْمَلِ الْغَابَاتِ فِي مِنْطَقَةِ الْبَاحَةِ.",
+                        explanation: "كما ورد في ص ٧٩: غابة رغدان من أجمل الغابات."
+                    },
+                    {
+                        prompt: "الْمَسَاجِدُ ....... الْبِقَاعِ إِلَى اللَّهِ.",
+                        options: ["أَصْغَرُ", "أَحَبُّ", "أَطْوَلُ", "أَسْرَعُ"],
+                        answer: 1,
+                        fullSentence: "الْمَسَاجِدُ أَحَبُّ الْبِقَاعِ إِلَى اللَّهِ.",
+                        explanation: "كما ورد في ص ١٤٧: المساجد أحب البقاع إلى الله."
+                    },
+                    {
+                        prompt: "الْمُسْتَشْفَى ....... مِنَ الْمُسْتَوْصَفِ.",
+                        options: ["أَصْغَرُ", "أَكْبَرُ", "أَطْوَلُ", "أَحَبُّ"],
+                        answer: 1,
+                        fullSentence: "الْمُسْتَشْفَى أَكْبَرُ مِنَ الْمُسْتَوْصَفِ.",
+                        explanation: "كما ورد في ص ١٤٧: المستشفى أكبر من المستوصف."
+                    }
+                ]
+            },
+            {
+                id: "use-taajjub",
+                category: "أَسْتَخْدِمُ",
+                badge: "الأساليب اللغوية • ص ١١٠ وص ١٢١",
+                title: "أسلوب التعجب (مَا أَفْعَلَ...!)",
+                icon: "😲",
+                color: "from-pink-500 to-rose-600",
+                lightBg: "bg-pink-50 border-pink-200",
+                ruleTitle: "القاعدة الذهبية:",
+                ruleText: "عندما نندهش من جمال شيء أو عظمته نستخدم أسلوب التعجب: (مَا + أَفْعَلَ + المتعجب منه + !)، ولا ننسى وضع علامة التعجب (!) في نهاية الجملة.",
+                questions: [
+                    {
+                        prompt: "تَعَجَّبْ مِنْ (حَدِيقَةٌ نَظِيفَةٌ):",
+                        options: ["مَا أَنْظَفَ الْحَدِيقَةَ!", "مَا أَجْمَلَ الشَّتَلَاتِ!", "مَا أَطْوَلَ الْقِصَّةَ!", "الْحَدِيقَةُ نَظِيفَةٌ."],
+                        answer: 0,
+                        fullSentence: "مَا أَنْظَفَ الْحَدِيقَةَ!",
+                        explanation: "نحول الصفة (نَظِيفَةٌ) إلى فعل التعجب (أَنْظَفَ) ونضع (!) في النهاية."
+                    },
+                    {
+                        prompt: "تَعَجَّبْ مِنْ (شَتَلَاتٌ كَثِيرَةٌ):",
+                        options: ["مَا أَقَلَّ الشَّتَلَاتِ!", "مَا أَكْثَرَ الشَّتَلَاتِ!", "مَا أَجْمَلَ الْوَرْدَةَ!", "شَتَلَاتٌ كَثِيرَةٌ."],
+                        answer: 1,
+                        fullSentence: "مَا أَكْثَرَ الشَّتَلَاتِ!",
+                        explanation: "صيغة التعجب من (كَثِيرَةٌ) هي: مَا أَكْثَرَ الشَّتَلَاتِ!"
+                    },
+                    {
+                        prompt: "اخْتَرِ الصِّيغَةَ الْمُنَاسِبَةَ: ....... الْفَقِيرَ إِلَى الطَّعَامِ!",
+                        options: ["مَا أَجْمَلَ", "مَا أَحْوَجَ", "مَا أَطْوَلَ", "مَا أَكْثَرَ"],
+                        answer: 1,
+                        fullSentence: "مَا أَحْوَجَ الْفَقِيرَ إِلَى الطَّعَامِ!",
+                        explanation: "كما ورد في ص ١٢١: مَا أَحْوَجَ الْفَقِيرَ إِلَى الطَّعَامِ!"
+                    },
+                    {
+                        prompt: "اخْتَرِ الصِّيغَةَ الْمُنَاسِبَةَ: ....... خُلُقَ الْمُسْلِمِ!",
+                        options: ["مَا أَجْمَلَ", "مَا أَطْوَلَ", "مَا أَحْوَجَ", "مَا أَصْغَرَ"],
+                        answer: 0,
+                        fullSentence: "مَا أَجْمَلَ خُلُقَ الْمُسْلِمِ!",
+                        explanation: "كما ورد في ص ١٢١: مَا أَجْمَلَ خُلُقَ الْمُسْلِمِ!"
+                    }
+                ]
+            },
+
+            // القسم الثاني: خامساً أُحَوِّلُ (5 تحديات)
+            {
+                id: "trans-place-time",
+                category: "أُحَوِّلُ",
+                badge: "ظرفا المكان والزمان • ص ٣١ وص ٤١",
+                title: "ظرفا المكان (يَمِينَ، شِمَالَ) والزمان (صَبَاحًا، مَسَاءً)",
+                icon: "🧭",
+                color: "from-emerald-500 to-teal-600",
+                lightBg: "bg-emerald-50 border-emerald-200",
+                ruleTitle: "القاعدة الذهبية:",
+                ruleText: "• (يَمِينَ، شِمَالَ) أسماء تدل على مكان وقوع الفعل (ظرف مكان).\n• (صَبَاحًا، مَسَاءً) أسماء تدل على زمن وقوع الفعل (ظرف زمان).",
+                questions: [
+                    {
+                        prompt: "يَقِفُ فَوَّازٌ يَمِينَ الْمَدْرَسَةِ، وَتَقِفُ الْحَافِلَةُ ....... الْمَدْرَسَةِ.",
+                        options: ["شِمَالَ", "صَبَاحًا", "مَسَاءً", "إِلَّا"],
+                        answer: 0,
+                        fullSentence: "تَقِفُ الْحَافِلَةُ شِمَالَ الْمَدْرَسَةِ.",
+                        explanation: "الجهة المقابلة لليمين هي (شِمَالَ) ص ٣١."
+                    },
+                    {
+                        prompt: "تَخْرُجُ الطُّيُورُ مِنْ أَعْشَاشِهَا .......",
+                        options: ["مَسَاءً", "صَبَاحًا", "يَمِينَ", "شِمَالَ"],
+                        answer: 1,
+                        fullSentence: "تَخْرُجُ الطُّيُورُ مِنْ أَعْشَاشِهَا صَبَاحًا.",
+                        explanation: "تخرج الطيور للبحث عن رزقها في وقت الصباح (صَبَاحًا) ص ٤١."
+                    },
+                    {
+                        prompt: "يَعُودُ أَبِي مِنْ عَمَلِهِ .......",
+                        options: ["صَبَاحًا", "مَسَاءً", "غَيْرَ", "أَطْوَلُ"],
+                        answer: 1,
+                        fullSentence: "يَعُودُ أَبِي مِنْ عَمَلِهِ مَسَاءً.",
+                        explanation: "يذهب الأب صباحاً ويعود من عمله (مَسَاءً) ص ٤١."
+                    }
+                ]
+            },
+            {
+                id: "trans-verbs",
+                category: "أُحَوِّلُ",
+                badge: "الأفعال • ص ٥١ وص ٨٠",
+                title: "تحويل الأفعال (الماضي، المضارع، الأمر)",
+                icon: "⏳",
+                color: "from-cyan-600 to-blue-700",
+                lightBg: "bg-cyan-50 border-cyan-200",
+                ruleTitle: "القاعدة الذهبية:",
+                ruleText: "• الفعل الماضي: دلّ على حدث وقع وانتهى (زَارَ، سَافَرَ).\n• الفعل المضارع: دلّ على حدث يقع الآن ويبدأ بأحد حروف (نأتي): (يَزُورُ، يُسَافِرُ).\n• فعل الأمر: نطلب به القيام بعمل في المستقبل (سَافِرْ، قُلْ).",
+                questions: [
+                    {
+                        prompt: "حَوِّلِ الْفِعْلَ الْمُضَارِعَ (تَقَعُ) إِلَى فِعْلٍ مَاضٍ:",
+                        options: ["وَقَعَتْ", "وَقَعَ", "قَعْ", "يَقَعُ"],
+                        answer: 0,
+                        fullSentence: "تَقَعُ ➔ وَقَعَتْ",
+                        explanation: "للمؤنث نضيف تاء التأنيث الساكنة في الماضي: (وَقَعَتْ) ص ٥١."
+                    },
+                    {
+                        prompt: "حَوِّلِ الْفِعْلَ الْمُضَارِعَ (يَفْتَحُ) إِلَى فِعْلٍ مَاضٍ:",
+                        options: ["فَتَحَتْ", "فَتَحَ", "افْتَحْ", "تَفْتَحُ"],
+                        answer: 1,
+                        fullSentence: "يَفْتَحُ ➔ فَتَحَ",
+                        explanation: "الماضي من (يَفْتَحُ) للمذكر هو (فَتَحَ) ص ٥١."
+                    },
+                    {
+                        prompt: "مَا فِعْلُ الْأَمْرِ مِنَ الْفِعْلَيْنِ (طَلَبَ - يَطْلُبُ)؟",
+                        options: ["اطْلُبْ", "طَالِبٌ", "مَطْلُوبٌ", "طَلَبَتْ"],
+                        answer: 0,
+                        fullSentence: "طَلَبَ • يَطْلُبُ • اطْلُبْ",
+                        explanation: "كما في تدريب سلة الكرات ص ٨٠: طَلَبَ، يَطْلُبُ، اطْلُبْ."
+                    },
+                    {
+                        prompt: "مَا الْفِعْلُ الْمَاضِي مِنَ الْفِعْلَيْنِ (يَقُولُ - قُلْ)؟",
+                        options: ["قَائِلٌ", "قَالَ", "مَقُولٌ", "تَقُولُ"],
+                        answer: 1,
+                        fullSentence: "قَالَ • يَقُولُ • قُلْ",
+                        explanation: "الماضي من (يَقُولُ - قُلْ) هو (قَالَ) ص ٨٠."
+                    }
+                ]
+            },
+            {
+                id: "trans-nakira-marifa",
+                category: "أُحَوِّلُ",
+                badge: "النكرة والمعرفة • ص ١١١ وص ١٢١",
+                title: "تحويل المعرفة (ال) إلى نكرة والعكس",
+                icon: "🔄",
+                color: "from-violet-600 to-purple-700",
+                lightBg: "bg-violet-50 border-violet-200",
+                ruleTitle: "القاعدة الذهبية:",
+                ruleText: "• الاسم المعرّف بـ (ال) لا يقبل التنوين أبداً (الْمَكْتَبَةُ).\n• الاسم النكرة الخالي من (ال) يقبل التنوين (مَكْتَبَةٌ).",
+                questions: [
+                    {
+                        prompt: "حَوِّلِ الْمَعْرِفَةَ (النُّقُودُ) إِلَى نَكِرَةٍ:",
+                        options: ["نُقُودٌ", "النُّقُودٌ", "نَقْدٌ", "بِالنُّقُودِ"],
+                        answer: 0,
+                        fullSentence: "النُّقُودُ ➔ نُقُودٌ",
+                        explanation: "نحذف (ال) التعريف ونضع التنوين فتصبح (نُقُودٌ) ص ١٢١."
+                    },
+                    {
+                        prompt: "حَوِّلِ الْمَعْرِفَةَ (الْمُسْلِمُ) إِلَى نَكِرَةٍ:",
+                        options: ["مُسْلِمُونَ", "مُسْلِمٌ", "الْمُسْلِمٌ", "مُسْلِمَةٌ"],
+                        answer: 1,
+                        fullSentence: "الْمُسْلِمُ ➔ مُسْلِمٌ",
+                        explanation: "بحذف (ال) وإضافة التنوين تصبح (مُسْلِمٌ) ص ١٢١."
+                    },
+                    {
+                        prompt: "حَوِّلِ النَّكِرَةَ (مَاءٌ) إِلَى مُعَرَّفٍ بِـ (ال):",
+                        options: ["الْمَاءٌ", "الْمَاءُ", "مِيَاهٌ", "مَاءً"],
+                        answer: 1,
+                        fullSentence: "مَاءٌ ➔ الْمَاءُ",
+                        explanation: "عند دخول (ال) التعريف نحذف التنوين وتبقى ضمة واحدة: (الْمَاءُ) ص ١١١."
+                    }
+                ]
+            },
+            {
+                id: "trans-fail-mafool",
+                category: "أُحَوِّلُ",
+                badge: "المشتقات • ص ١٤٧، ١٤٨، ١٥٩",
+                title: "صياغة اسم الفاعل واسم المفعول",
+                icon: "⚡",
+                color: "from-rose-500 to-red-600",
+                lightBg: "bg-rose-50 border-rose-200",
+                ruleTitle: "القاعدة الذهبية:",
+                ruleText: "• اسم الفاعل (على وزن فَاعِل): يدل على من قام بالفعل (طَلَبَ ➔ طَالِبٌ)، وللمؤنث نضيف تاء مربوطة (قَالَ ➔ قَائِلٌ / قَائِلَةٌ).\n• اسم المفعول (على وزن مَفْعُول): يدل على من وقع عليه الفعل (طَلَبَ ➔ مَطْلُوبٌ).",
+                questions: [
+                    {
+                        prompt: "صُغْ اسْمَ الْمَفْعُولِ مِنَ الْفِعْلِ (صَنَعَ ➔ صَانِعٌ ➔ .......):",
+                        options: ["مَصْنُوعٌ", "مَصْنَعٌ", "صِنَاعَةٌ", "يَصْنَعُ"],
+                        answer: 0,
+                        fullSentence: "صَنَعَ ➔ صَانِعٌ ➔ مَصْنُوعٌ",
+                        explanation: "اسم المفعول على وزن (مَفْعُول) من صَنَعَ هو (مَصْنُوعٌ) ص ١٤٧."
+                    },
+                    {
+                        prompt: "صُغْ اسْمَ الْفَاعِلِ مِنَ الْفِعْلِ (عَلِمَ ➔ ....... ➔ مَعْلُومٌ):",
+                        options: ["عَالِمٌ", "عُلُومٌ", "تَعْلِيمٌ", "يَعْلَمُ"],
+                        answer: 0,
+                        fullSentence: "عَلِمَ ➔ عَالِمٌ ➔ مَعْلُومٌ",
+                        explanation: "اسم الفاعل على وزن (فَاعِل) من عَلِمَ هو (عَالِمٌ) ص ١٤٧."
+                    },
+                    {
+                        prompt: "أَخِي هُوَ ....... الرِّسَالَةِ. (اسم الفاعل من: كَتَبَ)",
+                        options: ["مَكْتُوبُ", "كَاتِبُ", "كِتَابُ", "يَكْتُبُ"],
+                        answer: 1,
+                        fullSentence: "أَخِي هُوَ كَاتِبُ الرِّسَالَةِ.",
+                        explanation: "من قام بالكتابة يسمى (كَاتِبُ) ص ١٤٨."
+                    },
+                    {
+                        prompt: "اسْتِخْدَامُ الْهَاتِفِ الْمَحْمُولِ فِي الْمَسَاجِدِ ....... (اسم المفعول من: مُنِعَ)",
+                        options: ["مَانِعٌ", "مَمْنُوعٌ", "مَنْعٌ", "يَمْنَعُ"],
+                        answer: 1,
+                        fullSentence: "اسْتِخْدَامُ الْهَاتِفِ الْمَحْمُولِ فِي الْمَسَاجِدِ مَمْنُوعٌ.",
+                        explanation: "اسم المفعول على وزن (مَفْعُول) من مُنِعَ هو (مَمْنُوعٌ) ص ١٤٨."
+                    },
+                    {
+                        prompt: "حَوِّلِ الْفِعْلَ (نَامَ) إِلَى اسْمِ فَاعِلٍ مُذَكَّرٍ وَمُؤَنَّثٍ:",
+                        options: ["نَائِمٌ / نَائِمَةٌ", "مَنُومٌ / مَنُومَةٌ", "نَوْمٌ / نَوْمَةٌ", "يَنَامُ / تَنَامُ"],
+                        answer: 0,
+                        fullSentence: "نَامَ ➔ نَائِمٌ (مذكر) • نَائِمَةٌ (مؤنث)",
+                        explanation: "على غرار (قَالَ ➔ قَائِلٌ / قَائِلَةٌ) ص ١٥٩."
+                    }
+                ]
+            }
+        ];
+
+        // ==========================================
+        // إدارة حالة التطبيق والنقاط
+        // ==========================================
+        const STORAGE_KEY = "use_and_transform_g3_v1";
+        let state = {
+            points: 0,
+            completedSkills: [],
+            activeSkillId: null,
+            qIndex: 0,
+            answered: false,
+            selectedIdx: null
+        };
+
+        function loadState() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+                state.points = Number(saved.points) || 0;
+                state.completedSkills = Array.isArray(saved.completedSkills) ? saved.completedSkills : [];
+            } catch (e) {}
+            updateHeaderPoints();
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    points: state.points,
+                    completedSkills: state.completedSkills
+                }));
+            } catch (e) {}
+            updateHeaderPoints();
+        }
+
+        function updateHeaderPoints() {
+            const el = document.getElementById("points-badge");
+            if (el) el.textContent = `${state.points} نقطة`;
+        }
+
+        function showToast(msg) {
+            const box = document.getElementById("toast-box");
+            box.textContent = msg;
+            box.classList.remove("hidden");
+            setTimeout(() => box.classList.add("hidden"), 2800);
+        }
+
+        function speakArabic(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const u = new SpeechSynthesisUtterance(text);
+                u.lang = 'ar-SA';
+                u.rate = 0.9;
+                window.speechSynthesis.speak(u);
+            }
+        }
+
+        // ==========================================
+        // عرض الشاشة الرئيسية (بطاقات المهارات)
+        // ==========================================
+        function goHome() {
+            state.activeSkillId = null;
+            renderHome();
+        }
+
+        function renderHome() {
+            const main = document.getElementById("app-main");
+            const useSkills = SKILLS_DATA.filter(s => s.category === "أَسْتَخْدِمُ");
+            const transSkills = SKILLS_DATA.filter(s => s.category === "أُحَوِّلُ");
+            const totalDone = state.completedSkills.length;
+
+            main.innerHTML = `
+                <div class="space-y-7 pop-in">
+                    <!-- بطاقة الترحيب -->
+                    <div class="rounded-3xl bg-gradient-to-l from-indigo-700 via-purple-700 to-pink-600 text-white p-6 sm:p-8 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-6">
+                        <div class="space-y-2.5 text-center sm:text-right max-w-xl">
+                            <span class="inline-block bg-white/20 px-3.5 py-1 rounded-full text-xs font-extrabold">🏫 الصف الثالث • الابتدائية الثامنة عشرة</span>
+                            <h2 class="text-2xl sm:text-3xl font-black leading-snug">الْأَسَالِيبُ وَالْأَصْنَافُ اللُّغَوِيَّةُ لِلصَّفِّ الثَّالِثِ</h2>
+                            <p class="text-indigo-100 text-xs sm:text-sm leading-relaxed">
+                                اختاري المهارة اللغوية (أستخدم وأحوّل)، اقرئي القاعدة الذهبية، وتحدّي نفسكِ في الأسئلة التفاعلية مع النطق الصوتي وجمع النقاط!
+                            </p>
+                        </div>
+                        <div class="bg-white/15 backdrop-blur-md border border-white/25 rounded-2xl p-4 text-center shrink-0 w-full sm:w-52">
+                            <div class="text-3xl font-black text-amber-300">${totalDone} / ${SKILLS_DATA.length}</div>
+                            <div class="text-xs font-bold mt-1">مهارات مُتقنة</div>
+                            <div class="w-full bg-white/20 h-2 rounded-full mt-2.5 overflow-hidden">
+                                <div class="bg-amber-400 h-full rounded-full transition-all" style="width: ${Math.round((totalDone / SKILLS_DATA.length) * 100)}%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- القسم الأول: رابعاً أستخدم -->
+                    <section class="space-y-4">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-9 h-9 rounded-xl bg-sky-600 text-white font-black flex items-center justify-center shadow">٤</span>
+                            <div>
+                                <h3 class="text-xl font-black text-slate-900">رَابِعًا: أَسْتَخْدِمُ (الأساليب والتراكيب اللغوية)</h3>
+                                <p class="text-xs text-slate-500 font-bold">الاستثناء بـ (إلّا) و(غير)، اسم التفضيل، وأسلوب التعجب</p>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            ${useSkills.map(s => buildSkillCard(s)).join("")}
+                        </div>
+                    </section>
+
+                    <!-- القسم الثاني: خامساً أحول -->
+                    <section class="space-y-4">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-9 h-9 rounded-xl bg-emerald-600 text-white font-black flex items-center justify-center shadow">٥</span>
+                            <div>
+                                <h3 class="text-xl font-black text-slate-900">خَامِسًا: أُحَوِّلُ (التحويلات الصرفية والظروف)</h3>
+                                <p class="text-xs text-slate-500 font-bold">ظرفا المكان والزمان، الأفعال، النكرة والمعرفة، واسم الفاعل والمفعول</p>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            ${transSkills.map(s => buildSkillCard(s)).join("")}
+                        </div>
+                    </section>
+                </div>
+            `;
+        }
+
+        function buildSkillCard(skill) {
+            const isDone = state.completedSkills.includes(skill.id);
+            return `
+                <div onclick="startSkill('${skill.id}')" class="card-bounce cursor-pointer bg-white rounded-3xl p-5 border-2 ${isDone ? 'border-emerald-400' : 'border-slate-200/80'} shadow-sm hover:shadow-lg flex flex-col justify-between gap-4">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-[11px] font-extrabold px-3 py-1 rounded-full ${skill.lightBg} text-slate-700">${skill.badge}</span>
+                            ${isDone ? '<span class="text-xs font-black text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-full">✓ مُتقنة</span>' : `<span class="text-xs font-bold text-slate-400">${skill.questions.length} تحديات</span>`}
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${skill.color} text-white flex items-center justify-center text-2xl shadow shrink-0">
+                                ${skill.icon}
+                            </div>
+                            <h4 class="text-base sm:text-lg font-black text-slate-900">${skill.title}</h4>
+                        </div>
+                    </div>
+                    <button class="w-full py-2.5 rounded-2xl bg-gradient-to-r ${skill.color} text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm">
+                        <span>${isDone ? 'إعادة التحدي والتدريب' : 'ابدئي التحدي التفاعلي'}</span>
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            `;
+        }
+
+        // ==========================================
+        // شاشة التحدي التفاعلي لكل مهارة
+        // ==========================================
+        function startSkill(skillId) {
+            state.activeSkillId = skillId;
+            state.qIndex = 0;
+            state.answered = false;
+            state.selectedIdx = null;
+            renderSkillChallenge();
+        }
+
+        function renderSkillChallenge() {
+            const skill = SKILLS_DATA.find(s => s.id === state.activeSkillId);
+            if (!skill) return goHome();
+
+            const main = document.getElementById("app-main");
+            const totalQ = skill.questions.length;
+
+            // إذا انتهت أسئلة المهارة
+            if (state.qIndex >= totalQ) {
+                const alreadyDone = state.completedSkills.includes(skill.id);
+                if (!alreadyDone) {
+                    state.completedSkills.push(skill.id);
+                    state.points += 15;
+                    saveState();
+                }
+                main.innerHTML = `
+                    <div class="max-w-2xl mx-auto bg-white rounded-3xl p-8 border border-slate-200 shadow-xl text-center space-y-5 pop-in">
+                        <div class="w-20 h-20 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-4xl">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <h2 class="text-2xl font-black text-slate-900">أحسنتِ يا بطلة! أتقنتِ المهارة بنجاح 🎉</h2>
+                        <p class="text-sm font-bold text-slate-600">${skill.title}</p>
+                        <div class="inline-block bg-amber-50 border border-amber-200 px-5 py-2.5 rounded-2xl text-amber-800 font-black text-sm">
+                            ${alreadyDone ? 'هذه المهارة مسجلة في رصيدكِ مسبقاً ✓' : 'حصلتِ على +15 نقطة تميّز ⭐'}
+                        </div>
+                        <div class="flex flex-wrap justify-center gap-3 pt-3">
+                            <button onclick="goHome()" class="px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow">
+                                العودة لقائمة المهارات
+                            </button>
+                            <button onclick="openShareModal()" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow flex items-center gap-2">
+                                <i class="fab fa-whatsapp text-base"></i>
+                                <span>إرسال إنجازي للمعلمة</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            const q = skill.questions[state.qIndex];
+
+            main.innerHTML = `
+                <div class="max-w-3xl mx-auto space-y-5 pop-in">
+                    <!-- شريط العودة والتقدم -->
+                    <div class="flex items-center justify-between bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm">
+                        <button onclick="goHome()" class="text-xs sm:text-sm font-extrabold text-slate-600 hover:text-indigo-700 flex items-center gap-1.5">
+                            <i class="fas fa-arrow-right"></i>
+                            <span>جميع المهارات</span>
+                        </button>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-extrabold text-indigo-700">السؤال ${state.qIndex + 1} من ${totalQ}</span>
+                            <div class="w-28 sm:w-36 bg-slate-200 h-2 rounded-full overflow-hidden">
+                                <div class="bg-indigo-600 h-full transition-all" style="width: ${((state.qIndex + 1) / totalQ) * 100}%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- بطاقة القاعدة الذهبية -->
+                    <div class="rounded-3xl p-5 border-2 ${skill.lightBg} space-y-1.5">
+                        <div class="flex items-center justify-between">
+                            <span class="font-black text-sm text-indigo-950 flex items-center gap-2">
+                                <span>${skill.icon}</span>
+                                <span>${skill.title}</span>
+                            </span>
+                            <button data-speak="${skill.ruleText.replace(/"/g, '&quot;')}" onclick="speakArabic(this.dataset.speak)" class="px-3 py-1 rounded-xl bg-white border border-slate-200 text-indigo-700 text-xs font-extrabold shadow-sm">
+                                <i class="fas fa-volume-up ml-1"></i> استمع للقاعدة
+                            </button>
+                        </div>
+                        <p class="text-xs sm:text-sm font-bold text-slate-700 leading-relaxed whitespace-pre-line">${skill.ruleText}</p>
+                    </div>
+
+                    <!-- بطاقة السؤال التفاعلي -->
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-lg space-y-6">
+                        <div class="bg-slate-50 p-5 rounded-2xl border-r-4 border-indigo-600">
+                            <p class="text-xl sm:text-2xl font-black text-slate-900 leading-relaxed">${q.prompt}</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            ${q.options.map((opt, idx) => {
+                                let style = "bg-white border-slate-200 hover:border-indigo-500 hover:bg-indigo-50/50 text-slate-800";
+                                if (state.answered) {
+                                    if (idx === q.answer) {
+                                        style = "bg-emerald-100 border-emerald-500 text-emerald-950 ring-2 ring-emerald-300";
+                                    } else if (idx === state.selectedIdx) {
+                                        style = "bg-red-100 border-red-500 text-red-900";
+                                    } else {
+                                        style = "bg-slate-50 border-slate-200 opacity-50";
+                                    }
+                                }
+                                return `
+                                    <button onclick="selectAnswer(${idx})" ${state.answered ? 'disabled' : ''} 
+                                            class="p-4 rounded-2xl border-2 text-lg font-black text-center transition ${style}">
+                                        ${opt}
+                                    </button>
+                                `;
+                            }).join("")}
+                        </div>
+
+                        ${state.answered ? `
+                            <div class="p-4 rounded-2xl ${state.selectedIdx === q.answer ? 'bg-emerald-50 border border-emerald-300 text-emerald-900' : 'bg-amber-50 border border-amber-300 text-amber-900'} space-y-2 pop-in">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-black text-sm">
+                                        ${state.selectedIdx === q.answer ? '🌟 إجابة صحيحة وممتازة! (+5 نقاط)' : '💡 تأملي الإجابة الصحيحة:'}
+                                    </span>
+                                    <button data-speak="${q.fullSentence.replace(/"/g, '&quot;')}" onclick="speakArabic(this.dataset.speak)" class="px-3 py-1 rounded-xl bg-white text-xs font-extrabold text-indigo-700 shadow-sm">
+                                        <i class="fas fa-volume-up ml-1"></i> نطق الجملة
+                                    </button>
+                                </div>
+                                <p class="text-base font-black text-indigo-950">${q.fullSentence}</p>
+                                <p class="text-xs font-bold">${q.explanation}</p>
+                            </div>
+                            <div class="flex justify-end">
+                                <button onclick="nextQuestion()" class="px-7 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow-md">
+                                    ${state.qIndex + 1 < totalQ ? 'السؤال التالي' : 'إنهاء المهارة'} <i class="fas fa-arrow-left mr-1"></i>
+                                </button>
+                            </div>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectAnswer(idx) {
+            if (state.answered) return;
+            const skill = SKILLS_DATA.find(s => s.id === state.activeSkillId);
+            const q = skill.questions[state.qIndex];
+            state.answered = true;
+            state.selectedIdx = idx;
+
+            if (idx === q.answer) {
+                state.points += 5;
+                saveState();
+                speakArabic(q.fullSentence);
+            } else {
+                showToast("حاولي التركيز في القاعدة أعلاه 💡");
+            }
+            renderSkillChallenge();
+        }
+
+        function nextQuestion() {
+            state.qIndex++;
+            state.answered = false;
+            state.selectedIdx = null;
+            renderSkillChallenge();
+        }
+
+        // ==========================================
+        // مشاركة الإنجاز مع المعلمة عبر الواتساب
+        // ==========================================
+        function openShareModal() {
+            const nameInput = document.getElementById("student-name");
+            nameInput.value = localStorage.getItem("student_full_name") || "";
+            const box = document.getElementById("share-summary");
+            box.innerHTML = `
+                <div>⭐ مجموع النقاط المكتسبة: <span class="text-amber-700 font-black">${state.points} نقطة</span></div>
+                <div>✅ المهارات المُتقنة: <span class="text-emerald-700 font-black">${state.completedSkills.length} من ${SKILLS_DATA.length}</span></div>
+            `;
+            const modal = document.getElementById("share-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeShareModal() {
+            const modal = document.getElementById("share-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function sendWhatsAppReport() {
+            const name = (document.getElementById("student-name").value || "").trim() || "طالبة مجتهدة";
+            localStorage.setItem("student_full_name", name);
+            const msg = `🌟 *شهادة إنجاز — الأساليب والأصناف اللغوية للصف الثالث* 🌟\n🏫 *المدرسة:* الابتدائية الثامنة عشرة (الصف الثالث)\n👩‍🎓 *الطالبة:* ${name}\n✅ *المهارات المُتقنة:* ${state.completedSkills.length} من ${SKILLS_DATA.length}\n⭐ *مجموع النقاط:* ${state.points} نقطة`;
+            window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
+        }
+
+        window.onload = function () {
+            loadState();
+            renderHome();
+        };
+    </script>
+</body>
+</html>
